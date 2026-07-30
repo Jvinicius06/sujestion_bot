@@ -10,7 +10,7 @@ import {
   EmbedBuilder
 } from 'discord.js';
 import { queries } from '../database';
-import { createVoteButtons, VoteCount } from '../utils/embed';
+import { createVoteButtons, createVotesField, VoteCount } from '../utils/embed';
 
 export const data = new SlashCommandBuilder()
   .setName('edit')
@@ -162,11 +162,7 @@ export async function handleModalSubmit(interaction: ModalSubmitInteraction): Pr
       })
       .setTitle('💡 Nova Sugestão')
       .setDescription(newContent)
-      .addFields({
-        name: '📊 Votação',
-        value: `👍 **${votes.upvotes}** votos a favor\n👎 **${votes.downvotes}** votos contra`,
-        inline: false
-      })
+      .addFields(createVotesField(votes))
       .setFooter({ text: `ID: ${suggestionId} • ✏️ Editada` })
       .setTimestamp();
 

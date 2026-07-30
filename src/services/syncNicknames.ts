@@ -1,7 +1,7 @@
 import { Client, TextChannel, EmbedBuilder } from 'discord.js';
 import { queries } from '../database';
 import { config } from '../config';
-import { createVoteButtons, VoteCount } from '../utils/embed';
+import { createVoteButtons, createVotesField, VoteCount } from '../utils/embed';
 
 interface Suggestion {
   id: number;
@@ -67,11 +67,7 @@ export async function syncNicknames(client: Client): Promise<void> {
           })
           .setTitle(currentEmbed.title || '💡 Nova Sugestão')
           .setDescription(currentEmbed.description || suggestion.content)
-          .addFields({
-            name: '📊 Votação',
-            value: `👍 **${votes.upvotes}** votos a favor\n👎 **${votes.downvotes}** votos contra`,
-            inline: false
-          })
+          .addFields(createVotesField(votes))
           .setFooter({ text: `ID: ${suggestion.id}` })
           .setTimestamp(currentEmbed.timestamp ? new Date(currentEmbed.timestamp) : null);
 

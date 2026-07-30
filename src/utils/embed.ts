@@ -5,6 +5,16 @@ export interface VoteCount {
   downvotes: number;
 }
 
+// Campo de votos: apenas a contagem, sem título nem texto descritivo.
+// O nome é um espaço de largura zero porque a API do Discord exige um nome não vazio.
+export function createVotesField(votes: VoteCount) {
+  return {
+    name: '\u200B',
+    value: `👍 **${votes.upvotes}** 👎 **${votes.downvotes}**`,
+    inline: false
+  };
+}
+
 export function createSuggestionEmbed(
   author: User,
   displayName: string,
@@ -20,11 +30,7 @@ export function createSuggestionEmbed(
     })
     .setTitle('💡 Nova Sugestão')
     .setDescription(content)
-    .addFields({
-      name: '📊 Votação',
-      value: `👍 **${votes.upvotes}** votos a favor\n👎 **${votes.downvotes}** votos contra`,
-      inline: false
-    })
+    .addFields(createVotesField(votes))
     .setFooter({ text: `ID: ${suggestionId}` })
     .setTimestamp();
 }
@@ -51,11 +57,7 @@ export function updateEmbedVotes(
   // Clonar o embed e atualizar apenas o campo de votação
   const newEmbed = EmbedBuilder.from(embed);
 
-  newEmbed.spliceFields(0, 1, {
-    name: '📊 Votação',
-    value: `👍 **${votes.upvotes}** votos a favor\n👎 **${votes.downvotes}** votos contra`,
-    inline: false
-  });
+  newEmbed.spliceFields(0, 1, createVotesField(votes));
 
   return newEmbed;
 }

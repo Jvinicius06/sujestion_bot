@@ -10,16 +10,21 @@
     "watch": "tsc --watch",
     "deploy": "ts-node src/deploy-commands.ts"
   },
-  "keywords": ["discord", "bot", "suggestions", "voting"],
+  "keywords": [
+    "discord",
+    "bot",
+    "suggestions",
+    "voting"
+  ],
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "better-sqlite3": "^13.0.2",
     "discord.js": "^14.14.1",
-    "better-sqlite3": "^9.2.2",
     "dotenv": "^16.3.1"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^7.6.8",
+    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^20.10.6",
     "ts-node": "^10.9.2",
     "typescript": "^5.3.3"
