@@ -8,7 +8,10 @@ COPY package*.json ./
 COPY tsconfig.json ./
 
 # Instalar dependências
-RUN npm ci
+# --ignore-scripts: o npm dispara node-gyp automaticamente para o better-sqlite3
+# (o pacote tem binding.gyp), mas o binário musl já vem pronto em prebuilds/.
+# Sem a flag, o node-gyp falha na Alpine por falta de Python.
+RUN npm ci --ignore-scripts
 
 # Copiar código fonte
 COPY src ./src
@@ -23,7 +26,7 @@ WORKDIR /app
 
 # Instalar apenas dependências de produção
 COPY package*.json ./
-RUN npm ci --only=production && npm cache clean --force
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
 # Copiar código compilado do stage anterior
 COPY --from=builder /app/dist ./dist
